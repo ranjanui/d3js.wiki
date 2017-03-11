@@ -64,3 +64,32 @@ var bars = canvas.selectAll('rect') //select empty rect
               .attr("height", 50)
               .attr("y", function(d, i) {return i * 100});
 ```
+
+### Scales
+* d3.scale.linear() 
+* in d3 v4 - d3.sclaeLinear()
+```
+var dataArr = [20, 30, 50, 600];
+
+var width = 700;
+var height = 500;
+
+var scaleWidth = d3.scaleLinear()
+                  .domain([0, 600]) //min and max value of data
+                  .range([0, width]); //range of container
+
+var canvas = d3.select('body')
+              .append('svg')
+              .attr("width", width)
+              .attr("height", height)
+              .style("background", "#ededed");
+
+var bars = canvas.selectAll('rect')
+            .data(dataArr)
+            .enter()
+              .append('rect')
+              .attr("width", function(d) {return scaleWidth(d)})
+              .attr("height", 50)
+              .attr('fill', 'red')
+              .attr("y", function(d, i) {return i * 100});
+```
