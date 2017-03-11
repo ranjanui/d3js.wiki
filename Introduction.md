@@ -43,3 +43,24 @@ var line = canvas.append("line")
             .attr("stroke", "green")
             .attr("stroke-width", 5);
 ```
+
+### Visualizing Data
+* take an array var = [20, 30, 50, 110]
+* we drawing a bar chart using this data.
+```
+var dataArr = [20, 30, 50, 60]; //data
+
+var canvas = d3.select('body')
+              .append('svg')
+              .attr("width", 700)
+              .attr("height", 500)
+              .style("background", "#ededed");
+
+var bars = canvas.selectAll('rect') //select empty rect
+            .data(dataArr) //fill data
+            .enter() // for each data
+              .append('rect')  //append a rect
+              .attr("width", function(d) {return d * 10}) //adding attributes
+              .attr("height", 50)
+              .attr("y", function(d, i) {return i * 100});
+```
